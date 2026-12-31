@@ -1,0 +1,4 @@
+#!/bin/sh
+# 提交前跑快速检查：lint 和类型检查。完整的浏览器测试在 CI 里跑。
+# 确实需要跳过一次时：git commit --no-verify
+exec pnpm check

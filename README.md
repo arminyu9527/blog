@@ -7,10 +7,13 @@
 ```bash
 pnpm dev          # 本地预览，监听 0.0.0.0:3000（草稿也能看到）
 pnpm build        # 生产构建；文章元信息有问题会直接失败并指出位置
-pnpm lint         # oxlint
+pnpm lint         # oxlint，警告也算失败
 pnpm typecheck    # TypeScript 检查
+pnpm check        # lint + typecheck，提交前会自动跑
 pnpm test         # 端到端测试（见下文）
 ```
+
+`pnpm install` 会把 git hook 指向 `.githooks/`，之后每次 `git commit` 前自动跑 `pnpm check`，没通过就不提交（确实要跳过时用 `git commit --no-verify`）。推送到 GitHub 后，CI（`.github/workflows/ci.yml`）会在每次推送 main 和每个 PR 上跑 `pnpm check` 和 `pnpm test`。
 
 ## 写一篇文章
 
