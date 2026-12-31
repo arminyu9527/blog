@@ -7,7 +7,7 @@
 ```bash
 pnpm dev          # 本地预览，监听 0.0.0.0:3000（草稿也能看到）
 pnpm build        # 生产构建；文章元信息有问题会直接失败并指出位置
-pnpm lint         # oxlint
+pnpm lint         # oxlint，警告也算失败
 pnpm typecheck    # TypeScript 检查
 pnpm check        # lint + typecheck，提交前会自动跑
 pnpm test         # 端到端测试（见下文）
