@@ -8,6 +8,7 @@
     "start": "next start -H 0.0.0.0",
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
+    "check": "pnpm lint && pnpm typecheck",
     "test": "playwright test",
     "test:install": "playwright install chromium"
   },
