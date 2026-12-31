@@ -1,0 +1,48 @@
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 118px;
+  padding: 16px;
+  border: var(--bw) solid var(--on-color);
+  border-radius: var(--radius);
+  background: var(--cat);
+  color: var(--on-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.door:hover {
+  transform: translate(-2px, -2px) rotate(-0.6deg);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.door:nth-child(even):hover {
+  transform: translate(-2px, -2px) rotate(0.6deg);
+}
+
+.name {
+  font: 800 22px/1.2 var(--f-display);
+}
+
+.desc {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.count {
+  margin-top: auto;
+  padding-top: 8px;
+}

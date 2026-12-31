@@ -1,0 +1,25 @@
+.footer {
+  margin-top: 64px;
+  padding: 26px 0 34px;
+  border-top: var(--bw) solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+}
+
+.links a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

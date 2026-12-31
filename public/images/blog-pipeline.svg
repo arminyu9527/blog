@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+  <title id="t">MDX 文件经过 next build 生成静态页面，再部署到 Vercel</title>
+  <rect width="760" height="220" fill="#f3f4ee"/>
+  <g font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#15171a" text-anchor="middle">
+    <g>
+      <rect x="27" y="67" width="170" height="86" rx="16" fill="#15171a"/>
+      <rect x="20" y="60" width="170" height="86" rx="16" fill="#8ee3b5" stroke="#15171a" stroke-width="4"/>
+      <text x="105" y="100" font-size="22">MDX 文件</text>
+      <text x="105" y="128" font-size="14" font-weight="500">content/posts/</text>
+    </g>
+    <g>
+      <rect x="302" y="67" width="170" height="86" rx="16" fill="#15171a"/>
+      <rect x="295" y="60" width="170" height="86" rx="16" fill="#ffe36b" stroke="#15171a" stroke-width="4"/>
+      <text x="380" y="100" font-size="22">next build</text>
+      <text x="380" y="128" font-size="14" font-weight="500">校验 · 高亮 · 生成</text>
+    </g>
+    <g>
+      <rect x="577" y="67" width="170" height="86" rx="16" fill="#15171a"/>
+      <rect x="570" y="60" width="170" height="86" rx="16" fill="#9cc9ff" stroke="#15171a" stroke-width="4"/>
+      <text x="655" y="100" font-size="22">静态页面</text>
+      <text x="655" y="128" font-size="14" font-weight="500">部署到 Vercel</text>
+    </g>
+  </g>
+  <g stroke="#15171a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M200 103h80M268 91l12 12-12 12"/>
+    <path d="M475 103h80M543 91l12 12-12 12"/>
+  </g>
+</svg>

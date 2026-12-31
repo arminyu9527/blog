@@ -1,0 +1,54 @@
+.page {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px 0;
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-bottom: 40px;
+  padding: 28px;
+  border: var(--bw) solid var(--on-color);
+  border-radius: 24px;
+  background: var(--c-tools);
+  color: var(--on-color);
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.avatar {
+  flex: none;
+  border: var(--bw) solid var(--on-color);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.name {
+  margin-top: 6px;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.bio {
+  max-width: 30em;
+  margin-top: 6px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.links :global(.btn) {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-color: var(--on-color);
+  background: #ffffff;
+  color: var(--on-color);
+  box-shadow: 3px 3px 0 var(--on-color);
+}
