@@ -3,25 +3,25 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 28px;
-  padding: 26px 28px;
+  gap: var(--space-20) var(--space-28);
+  padding: var(--space-28) var(--space-28);
   border: var(--bw) solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 6px 6px 0 var(--shadow);
+  box-shadow: var(--shadow-lg);
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: var(--text-24);
 }
 
 .text {
-  margin-top: 6px;
+  margin-top: var(--space-6);
   color: var(--muted);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-12);
 }

@@ -14,7 +14,7 @@ export function CategoryDoors({ categories }: { categories: CategoryOption[] }) 
         <button
           key={c.slug}
           type="button"
-          className={styles.door}
+          className={`${styles.door} lift-card`}
           data-category={c.slug}
           onClick={() => {
             setCategory(c.slug);

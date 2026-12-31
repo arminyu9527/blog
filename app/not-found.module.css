@@ -2,35 +2,35 @@
   display: grid;
   place-items: center;
   min-height: 60vh;
-  padding: 48px 20px 0;
+  padding: var(--space-48) var(--space-20) 0;
 }
 
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--space-14);
   width: min(560px, 100%);
-  padding: 36px 32px;
+  padding: var(--space-40) var(--space-32);
   border: var(--bw) solid var(--on-color);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   background: var(--c-life);
   color: var(--on-color);
-  box-shadow: 8px 8px 0 var(--shadow);
+  box-shadow: var(--shadow-xl);
   transform: rotate(-1deg);
 }
 
 .code {
-  padding: 6px 10px;
+  padding: var(--space-6) var(--space-10);
   border: 2px solid var(--on-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .title {
-  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-size: var(--text-title);
   font-weight: 800;
 }
 
 .text {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }

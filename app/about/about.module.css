@@ -2,53 +2,53 @@
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
-  padding: 40px 20px 0;
+  padding: var(--space-40) var(--space-20) 0;
 }
 
 .card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 28px;
-  margin-bottom: 40px;
-  padding: 28px;
+  gap: var(--space-20) var(--space-28);
+  margin-bottom: var(--space-40);
+  padding: var(--space-28);
   border: var(--bw) solid var(--on-color);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   background: var(--c-tools);
   color: var(--on-color);
-  box-shadow: 8px 8px 0 var(--shadow);
+  box-shadow: var(--shadow-xl);
 }
 
 .avatar {
   flex: none;
   border: var(--bw) solid var(--on-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
 }
 
 .name {
-  margin-top: 6px;
-  font-size: 2.2rem;
+  margin-top: var(--space-6);
+  font-size: var(--text-36);
   font-weight: 800;
 }
 
 .bio {
   max-width: 30em;
-  margin-top: 6px;
+  margin-top: var(--space-6);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
 }
 
 .links :global(.btn) {
   min-height: 40px;
-  padding: 8px 16px;
+  padding: var(--space-8) var(--space-16);
   border-color: var(--on-color);
-  background: #ffffff;
+  background: var(--on-color-surface);
   color: var(--on-color);
-  box-shadow: 3px 3px 0 var(--on-color);
+  box-shadow: var(--shadow-sm-on-color);
 }

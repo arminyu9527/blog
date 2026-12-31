@@ -1,15 +1,15 @@
 .doors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-16);
 }
 
 .door {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-4);
   min-height: 118px;
-  padding: 16px;
+  padding: var(--space-16);
   border: var(--bw) solid var(--on-color);
   border-radius: var(--radius);
   background: var(--cat);
@@ -17,15 +17,11 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--shadow);
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
 }
 
+/* 变体：悬停时在 .lift-card 的上浮之外再倾斜一点 */
 .door:hover {
   transform: translate(-2px, -2px) rotate(-0.6deg);
-  box-shadow: 6px 6px 0 var(--shadow);
 }
 
 .door:nth-child(even):hover {
@@ -33,16 +29,16 @@
 }
 
 .name {
-  font: 800 22px/1.2 var(--f-display);
+  font: 800 var(--text-24)/1.2 var(--f-display);
 }
 
 .desc {
-  font-size: 13px;
+  font-size: var(--text-14);
   line-height: 1.5;
   opacity: 0.85;
 }
 
 .count {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: var(--space-8);
 }
