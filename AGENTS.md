@@ -1,3 +1,5 @@
+UI：改动或新增页面、组件、样式之前，读 `docs/ui.md`。
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
