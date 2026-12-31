@@ -1,0 +1,44 @@
+{
+  "ignoreFiles": ["app/tokens.css"],
+  "rules": {
+    "color-no-hex": [true, { "message": "颜色只能用 app/tokens.css 里的 token，例如 var(--ink)、var(--accent)" }],
+    "color-named": ["never", { "message": "颜色只能用 app/tokens.css 里的 token" }],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla"],
+      { "message": "颜色只能用 app/tokens.css 里的 token" }
+    ],
+    "declaration-property-value-allowed-list": [
+      {
+        "/^(padding|margin)(-[a-z-]+)?$|^(row-|column-)?gap$/": [
+          "/^(0|auto|var\\(--space-\\d+\\)|calc\\(-1 \\* var\\(--space-\\d+\\)\\))( (0|auto|var\\(--space-\\d+\\)|calc\\(-1 \\* var\\(--space-\\d+\\)\\)))*$/"
+        ],
+        "font-size": ["inherit", "/^var\\(--text-[a-z0-9]+\\)$/"],
+        "border-radius": ["/^(0|var\\(--radius(-[a-z]+)?\\))( (0|var\\(--radius(-[a-z]+)?\\)))*$/"],
+        "box-shadow": ["none", "/^var\\(--shadow-[a-z-]+\\)$/"]
+      },
+      { "message": "间距、字号、圆角、阴影只能用 app/tokens.css 里的档位：--space-*、--text-*、--radius*、--shadow-*" }
+    ],
+    "declaration-property-value-disallowed-list": [
+      { "font": ["/\\d(px|rem)/"] },
+      { "message": "font 简写里的字号要用 --text-* token，例如 font: 700 var(--text-15)/1 var(--f-body)" }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["app/prose.css"],
+      "rules": {
+        "declaration-property-value-allowed-list": [
+          {
+            "/^(padding|margin)(-[a-z-]+)?$|^(row-|column-)?gap$/": [
+              "/^(0|auto|\\d*\\.?\\d+em|var\\(--space-\\d+\\))( (0|auto|\\d*\\.?\\d+em|var\\(--space-\\d+\\)))*$/"
+            ],
+            "font-size": ["/^\\d*\\.?\\d+em$/", "/^var\\(--text-[a-z0-9]+\\)$/"],
+            "border-radius": ["/^(0|var\\(--radius(-[a-z]+)?\\))( (0|var\\(--radius(-[a-z]+)?\\)))*$/"],
+            "box-shadow": ["none", "/^var\\(--shadow-[a-z-]+\\)$/"]
+          },
+          { "message": "正文里的间距和字号可以用 em；其他值只能用 app/tokens.css 里的档位" }
+        ]
+      }
+    }
+  ]
+}

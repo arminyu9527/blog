@@ -6,11 +6,32 @@
     "oxc"
   ],
   "rules": {
-    "react/rules-of-hooks": "error"
+    "react/rules-of-hooks": "error",
+    "react/forbid-dom-props": [
+      "error",
+      {
+        "forbid": [
+          {
+            "propName": "style",
+            "message": "不要写内联 style：用 CSS Module 和 app/tokens.css 里的 token"
+          }
+        ]
+      }
+    ]
   },
   "ignorePatterns": [
     ".next/**",
     ".next-test/**",
     ".next-invalid/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "app/opengraph-image.tsx"
+      ],
+      "rules": {
+        "react/forbid-dom-props": "off"
+      }
+    }
   ]
 }
