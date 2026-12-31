@@ -65,6 +65,8 @@ pnpm test:install
 sudo pnpm exec playwright install-deps chromium
 ```
 
+`tests/visual.spec.ts` 把首页、文章页、关于页和 404 页在亮暗两套主题、桌面和手机两种宽度下的截图，和 `tests/visual.spec.ts-snapshots/` 里的基线比对。基线只在 CI 里生成和比对，本机跳过。改了样式要更新基线时，在 GitHub Actions 里手动运行 "Update visual baselines"，选 PR 的分支；新截图会提交到那个分支，在 PR 里看过前后对比再合并。
+
 ## 部署
 
 仓库推到 GitHub 后，在 Vercel 上 Import 这个仓库，不需要额外配置。之后每次推送都会自动重新部署。
