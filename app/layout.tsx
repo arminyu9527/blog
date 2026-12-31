@@ -5,7 +5,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeScript } from "@/components/ThemeScript";
 import { site } from "@/site.config";
+import "./tokens.css";
 import "./globals.css";
+import "./prose.css";
 
 // 整站都必须是构建时生成的静态页面；有页面做不到时构建直接失败。
 export const ensureStatic = "navigation";

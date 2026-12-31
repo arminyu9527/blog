@@ -39,7 +39,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <button type="button" className={styles.toggle} onClick={toggle} aria-label="切换深浅色主题" title="切换深浅色主题">
+    <button type="button" className={`${styles.toggle} lift`} onClick={toggle} aria-label="切换深浅色主题" title="切换深浅色主题">
       <svg className={styles.moon} viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
       </svg>

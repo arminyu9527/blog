@@ -8,7 +8,8 @@
     "start": "next start -H 0.0.0.0",
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
-    "check": "pnpm lint && pnpm typecheck",
+    "lint:css": "stylelint \"app/**/*.css\" \"components/**/*.css\"",
+    "check": "pnpm lint && pnpm lint:css && pnpm typecheck",
     "test": "playwright test",
     "test:install": "playwright install chromium",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
@@ -31,6 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "oxlint": "^1.100.0",
+    "stylelint": "^18.3.0",
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.21.0"

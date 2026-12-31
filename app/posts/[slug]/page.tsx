@@ -93,7 +93,7 @@ async function PostArticle({ params }: { params: Params }) {
       {(older || newer) && (
         <nav className={styles.adjacent} aria-label="相邻文章">
           {older ? (
-            <Link href={`/posts/${older.slug}`} className={styles.older}>
+            <Link href={`/posts/${older.slug}`} className={`${styles.older} lift-card`}>
               <span className="label">← 较早一篇</span>
               <b>{older.title}</b>
             </Link>
@@ -101,7 +101,7 @@ async function PostArticle({ params }: { params: Params }) {
             <span />
           )}
           {newer ? (
-            <Link href={`/posts/${newer.slug}`} className={styles.newer}>
+            <Link href={`/posts/${newer.slug}`} className={`${styles.newer} lift-card`}>
               <span className="label">较新一篇 →</span>
               <b>{newer.title}</b>
             </Link>

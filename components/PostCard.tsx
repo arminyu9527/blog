@@ -4,7 +4,7 @@ import styles from "./PostCard.module.css";
 
 export function PostCard({ post, categoryName }: { post: PostMeta; categoryName: string }) {
   return (
-    <Link href={`/posts/${post.slug}`} className={styles.card} data-category={post.category}>
+    <Link href={`/posts/${post.slug}`} className={`${styles.card} lift-card`} data-category={post.category}>
       <span className={`label ${styles.band}`}>
         <span>{categoryName}</span>
         {post.draft && <span className={styles.draft}>草稿</span>}

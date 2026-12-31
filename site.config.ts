@@ -13,7 +13,7 @@ export const site = {
 } as const;
 
 /**
- * 分类是固定的。每篇文章恰好属于其中一个；颜色在 app/globals.css 的 --c-<slug> 里。
+ * 分类是固定的。每篇文章恰好属于其中一个；颜色在 app/tokens.css 的 --c-<slug> 里。
  */
 export const categories = [
   { slug: "dev", name: "开发", description: "写代码、框架、踩坑记录" },

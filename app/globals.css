@@ -1,69 +1,4 @@
 /* ============================================================
-   设计变量
-   ============================================================ */
-
-:root,
-[data-theme="light"] {
-  --bg: #f3f4ee;
-  --bg-2: #e6e9dd;
-  --surface: #ffffff;
-  --ink: #15171a;
-  --muted: #4b5058;
-  --line: #15171a;
-  --shadow: #15171a;
-  --dot: rgb(21 23 26 / 0.08);
-  --accent: #2f5bff;
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --bg: #14171c;
-  --bg-2: #1c2129;
-  --surface: #20252d;
-  --ink: #edf0f4;
-  --muted: #a9b1bd;
-  --line: #edf0f4;
-  --shadow: #050608;
-  --dot: rgb(237 240 244 / 0.07);
-  --accent: #93abff;
-  color-scheme: dark;
-}
-
-:root {
-  /* 分类色：卡片色条、分类大按钮、文章头部共用。深色模式下保持不变。 */
-  --c-dev: #8ee3b5;
-  --c-tools: #9cc9ff;
-  --c-notes: #ffe36b;
-  --c-life: #ffafa3;
-  /* 分类色块上的文字和边框，任何主题下都是深色 */
-  --on-color: #15171a;
-
-  --radius: 18px;
-  --radius-sm: 12px;
-  --bw: 2.5px;
-  --wrap: 1120px;
-
-  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC",
-    "Microsoft YaHei", sans-serif;
-  --f-display: var(--font-display), var(--font-cjk);
-  --f-body: var(--font-sans), var(--font-cjk);
-  --f-mono: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace, var(--font-cjk);
-}
-
-[data-category="dev"] {
-  --cat: var(--c-dev);
-}
-[data-category="tools"] {
-  --cat: var(--c-tools);
-}
-[data-category="notes"] {
-  --cat: var(--c-notes);
-}
-[data-category="life"] {
-  --cat: var(--c-life);
-}
-
-/* ============================================================
    基础
    ============================================================ */
 
@@ -93,7 +28,7 @@ body {
   background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
   background-size: 22px 22px;
   color: var(--ink);
-  font: 16px/1.7 var(--f-body);
+  font: var(--text-16)/1.7 var(--f-body);
 }
 
 main {
@@ -141,7 +76,7 @@ p {
   width: 100%;
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--space-20);
 }
 
 .visually-hidden {
@@ -158,8 +93,8 @@ p {
   top: 10px;
   left: -999px;
   z-index: 100;
-  padding: 8px 14px;
-  border-radius: 999px;
+  padding: var(--space-8) var(--space-14);
+  border-radius: var(--radius-pill);
   background: var(--ink);
   color: var(--bg);
   font-weight: 700;
@@ -171,7 +106,7 @@ p {
 }
 
 .label {
-  font: 500 12px/1.2 var(--f-mono);
+  font: 500 var(--text-12)/1.2 var(--f-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -180,30 +115,16 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-8);
   min-height: 46px;
-  padding: 10px 20px;
+  padding: var(--space-10) var(--space-20);
   border: var(--bw) solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
-  font: 700 15px/1 var(--f-body);
+  font: 700 var(--text-15)/1 var(--f-body);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--shadow);
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
-}
-
-.btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--shadow);
-}
-
-.btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow);
 }
 
 .btn-ink {
@@ -215,19 +136,19 @@ p {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-14);
   border: var(--bw) solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
-  font: 700 14px/1 var(--f-body);
+  font: 700 var(--text-14)/1 var(--f-body);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .chip em {
-  font: 500 12px/1 var(--f-mono);
+  font: 500 var(--text-12)/1 var(--f-mono);
   font-style: normal;
   opacity: 0.7;
 }
@@ -242,136 +163,45 @@ p {
 }
 
 /* ============================================================
-   正文排版（文章和关于页的 MDX 内容）
+   交互：小控件（.btn、.lift）上浮 1px，卡片（.lift-card）上浮 2px，按下时下沉。
+   新组件直接加这几个 class，不再单独写悬停效果。
    ============================================================ */
 
-.prose {
-  font-size: 17px;
-  line-height: 1.85;
-  overflow-wrap: break-word;
+.btn,
+.lift {
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
 }
 
-.prose > * + * {
-  margin-top: 1.1em;
+.btn:hover,
+.lift:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-md);
 }
 
-.prose h2 {
-  margin-top: 2.2em;
-  font-size: 1.6rem;
+.btn:active,
+.lift:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-press);
 }
 
-.prose h3 {
-  margin-top: 1.8em;
-  font-size: 1.25rem;
+.lift-card {
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
 }
 
-.prose h2 + *,
-.prose h3 + * {
-  margin-top: 0.7em;
+.lift-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
 }
 
-.prose a {
-  color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-.prose .anchor {
-  margin-left: 0.35em;
-  color: var(--muted);
-  font-family: var(--f-mono);
-  font-weight: 500;
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.12s;
-}
-
-.prose h2:hover .anchor,
-.prose h3:hover .anchor,
-.prose .anchor:focus-visible {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .prose .anchor {
-    opacity: 0.5;
-  }
-}
-
-.prose ul,
-.prose ol {
-  padding-left: 1.4em;
-}
-
-.prose li + li {
-  margin-top: 0.35em;
-}
-
-.prose blockquote {
-  margin: 1.4em 0;
-  padding: 14px 18px;
-  border-left: 6px solid var(--line);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--surface);
-  color: var(--muted);
-}
-
-.prose hr {
-  margin: 2.4em 0;
-  border: 0;
-  border-top: var(--bw) dashed var(--line);
-}
-
-.prose img {
-  display: block;
-  border: var(--bw) solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: 4px 4px 0 var(--shadow);
-}
-
-.prose .table-wrap {
-  overflow-x: auto;
-  border: var(--bw) solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: 4px 4px 0 var(--shadow);
-}
-
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-.prose th,
-.prose td {
-  padding: 10px 14px;
-  border-bottom: 1.5px solid var(--line);
-  text-align: left;
-}
-
-.prose th {
-  background: var(--bg-2);
-}
-
-.prose tr:last-child td {
-  border-bottom: 0;
-}
-
-.prose :not(pre) > code {
-  padding: 0.12em 0.4em;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  font-family: var(--f-mono);
-  font-size: 0.88em;
-}
-
-/* 代码块：rehype-pretty-code 输出 figure > pre > code > span[data-line] */
-.prose [data-rehype-pretty-code-figure] {
-  margin: 1.5em 0;
-}
+/* ============================================================
+   代码块：rehype-pretty-code 输出 figure > pre > code > span[data-line]
+   ============================================================ */
 
 .code-block {
   position: relative;
@@ -379,13 +209,13 @@ p {
 
 .code-block pre {
   margin: 0;
-  padding: 18px 0;
+  padding: var(--space-20) 0;
   overflow-x: auto;
   border: var(--bw) solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  box-shadow: 4px 4px 0 var(--shadow);
-  font: 14px/1.65 var(--f-mono);
+  box-shadow: var(--shadow-md);
+  font: var(--text-14)/1.65 var(--f-mono);
 }
 
 .code-block code {
@@ -394,7 +224,7 @@ p {
 }
 
 .code-block [data-line] {
-  padding: 0 20px;
+  padding: 0 var(--space-20);
 }
 
 .code-block code span {
@@ -410,14 +240,14 @@ p {
   top: 10px;
   right: 10px;
   z-index: 1;
-  padding: 6px 10px;
+  padding: var(--space-6) var(--space-10);
   border: 2px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg);
   color: var(--ink);
-  font: 500 12px/1 var(--f-mono);
+  font: 500 var(--text-12)/1 var(--f-mono);
   cursor: pointer;
-  box-shadow: 2px 2px 0 var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
 .copy-btn:hover {

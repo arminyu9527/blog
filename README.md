@@ -9,7 +9,8 @@ pnpm dev          # 本地预览，监听 0.0.0.0:3000（草稿也能看到）
 pnpm build        # 生产构建；文章元信息有问题会直接失败并指出位置
 pnpm lint         # oxlint，警告也算失败
 pnpm typecheck    # TypeScript 检查
-pnpm check        # lint + typecheck，提交前会自动跑
+pnpm lint:css     # stylelint：颜色、间距、字号、圆角、阴影只能用 token
+pnpm check        # lint + lint:css + typecheck，提交前会自动跑
 pnpm test         # 端到端测试（见下文）
 ```
 
@@ -50,7 +51,7 @@ category: dev
 ## 改站点信息和配色
 
 - 站名、简介、作者、GitHub 账号、分类名称：`site.config.ts`
-- 配色：`app/globals.css` 顶部的 CSS 变量（浅色、深色两套，外加 4 个分类色）。
+- 配色和其他设计 token：`app/tokens.css`（浅色、深色两套颜色，4 个分类色，以及间距、字号、圆角、阴影的档位）。写样式的规矩见 `docs/ui.md`。
 - 站点地址在 Vercel 上会自动取项目的正式域名；需要指定时设置环境变量 `SITE_URL`。
 
 ## 测试
@@ -64,6 +65,8 @@ pnpm test:install
 # Linux 上如果缺系统依赖（报 libnspr4.so 之类找不到），再执行一次：
 sudo pnpm exec playwright install-deps chromium
 ```
+
+`tests/visual.spec.ts` 把首页、文章页、关于页和 404 页在亮暗两套主题、桌面和手机两种宽度下的截图，和 `tests/visual.spec.ts-snapshots/` 里的基线比对。基线只在 CI 里生成和比对，本机跳过。改了样式要更新基线时，在 GitHub Actions 里手动运行 "Update visual baselines"，选 PR 的分支；新截图会提交到那个分支，在 PR 里看过前后对比再合并。
 
 ## 部署
 

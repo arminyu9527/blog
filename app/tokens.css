@@ -1,0 +1,114 @@
+/* ============================================================
+   设计 token：颜色、间距、字号、圆角、阴影。
+   其他 CSS 文件只能通过这些 token 取值，stylelint 会检查（本文件除外）。
+   需要档位以外的值时，先确认，再加在这里。
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  --bg: #f3f4ee;
+  --bg-2: #e6e9dd;
+  --surface: #ffffff;
+  --ink: #15171a;
+  --muted: #4b5058;
+  --line: #15171a;
+  --shadow-color: #15171a;
+  --dot: rgb(21 23 26 / 0.08);
+  --accent: #2f5bff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #14171c;
+  --bg-2: #1c2129;
+  --surface: #20252d;
+  --ink: #edf0f4;
+  --muted: #a9b1bd;
+  --line: #edf0f4;
+  --shadow-color: #050608;
+  --dot: rgb(237 240 244 / 0.07);
+  --accent: #93abff;
+  color-scheme: dark;
+}
+
+:root {
+  /* 分类色：卡片色条、分类大按钮、文章头部共用。深色模式下保持不变。 */
+  --c-dev: #8ee3b5;
+  --c-tools: #9cc9ff;
+  --c-notes: #ffe36b;
+  --c-life: #ffafa3;
+  /* 分类色块上的文字和边框，任何主题下都是深色；色块上的按钮底色，任何主题下都是白色 */
+  --on-color: #15171a;
+  --on-color-surface: #ffffff;
+
+  /* 间距：名字就是像素值 */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+
+  /* 字号：名字就是像素值；大标题随视口缩放 */
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-36: 36px;
+  --text-hero: clamp(2.6rem, 7vw, 4.4rem);
+  --text-title: clamp(2rem, 6vw, 2.8rem);
+  --text-heading: clamp(1.6rem, 3vw, 2.1rem);
+
+  /* 圆角 */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* 硬偏移阴影：小控件平时 sm、悬停 md；卡片平时 md、悬停 lg；大面板 xl */
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
+  --shadow-md: 4px 4px 0 var(--shadow-color);
+  --shadow-lg: 6px 6px 0 var(--shadow-color);
+  --shadow-xl: 8px 8px 0 var(--shadow-color);
+  --shadow-press: 1px 1px 0 var(--shadow-color);
+  --shadow-ring: inset 0 0 0 2px var(--line);
+  --shadow-sm-on-color: 2px 2px 0 var(--on-color);
+
+  --bw: 2.5px;
+  --wrap: 1120px;
+
+  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --f-display: var(--font-display), var(--font-cjk);
+  --f-body: var(--font-sans), var(--font-cjk);
+  --f-mono: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace, var(--font-cjk);
+}
+
+[data-category="dev"] {
+  --cat: var(--c-dev);
+}
+[data-category="tools"] {
+  --cat: var(--c-tools);
+}
+[data-category="notes"] {
+  --cat: var(--c-notes);
+}
+[data-category="life"] {
+  --cat: var(--c-life);
+}

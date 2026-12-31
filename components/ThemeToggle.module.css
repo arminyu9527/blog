@@ -6,19 +6,10 @@
   height: 42px;
   padding: 0;
   border: var(--bw) solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  box-shadow: 2px 2px 0 var(--shadow);
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
-}
-
-.toggle:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .toggle svg {
