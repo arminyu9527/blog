@@ -18,6 +18,7 @@ review 时对照这一页。能机械检查的规则已经交给 lint 和测试�
 | 颜色、间距、字号、圆角、阴影只用 `app/tokens.css` 的 token | stylelint（`pnpm lint:css`） |
 | 正文的 em 只出现在 `app/prose.css` | stylelint 的 override |
 | 不写内联 `style`（OG 图除外） | oxlint `react/forbid-dom-props` |
+| OG 图配色与 `app/tokens.css` 浅色主题及分类色一致 | `scripts/check-og-colors.mjs`（`pnpm check:og`） |
 | lint 警告也算失败 | `oxlint --deny-warnings` |
 | 卡片悬停上浮 2px，小控件悬停上浮 1px | `tests/interaction.spec.ts` |
 | 现有页面的外观不会意外变化 | `tests/visual.spec.ts`（只在 CI 里跑） |

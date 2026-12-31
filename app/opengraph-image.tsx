@@ -6,7 +6,16 @@ export const alt = site.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const COLORS = { bg: "#f3f4ee", ink: "#15171a", dev: "#8ee3b5", tools: "#9cc9ff", notes: "#ffe36b", life: "#ffafa3" };
+const COLORS = {
+  bg: "#f3f4ee",
+  surface: "#ffffff",
+  ink: "#15171a",
+  muted: "#4b5058",
+  dev: "#8ee3b5",
+  tools: "#9cc9ff",
+  notes: "#ffe36b",
+  life: "#ffafa3",
+};
 
 export default async function Image() {
   const text = `${site.name}${site.intro}${site.url}`;
@@ -35,7 +44,7 @@ export default async function Image() {
             padding: "56px 60px",
             border: `6px solid ${COLORS.ink}`,
             borderRadius: 40,
-            background: "#ffffff",
+            background: COLORS.surface,
             boxShadow: `14px 14px 0 ${COLORS.ink}`,
             color: COLORS.ink,
           }}
@@ -50,9 +59,9 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div style={{ fontSize: 92, fontWeight: 700, lineHeight: 1.05 }}>{site.name}</div>
-            <div style={{ fontSize: 34, lineHeight: 1.5, color: "#4b5058" }}>{site.intro}</div>
+            <div style={{ fontSize: 34, lineHeight: 1.5, color: COLORS.muted }}>{site.intro}</div>
           </div>
-          <div style={{ fontSize: 26, color: "#4b5058" }}>{site.url.replace(/^https?:\/\//, "")}</div>
+          <div style={{ fontSize: 26, color: COLORS.muted }}>{site.url.replace(/^https?:\/\//, "")}</div>
         </div>
       </div>
     ),
